@@ -9,7 +9,7 @@ class Setting:
 		name = _setting_name
 		default = _default_value
 
-static var COMMAND_MANAGER_AUTOLOAD : String = "CommandManager"
+static var COMMAND_MANAGER_AUTOLOAD : String = "CommandLoader"
 static var CONSOLE_AUTOLOAD : String = "DevConsole"
 
 static var TOGGLE_CONSOLE : String = "toggle_console"
@@ -37,7 +37,7 @@ func _enable_plugin() -> void:
 	_create_input_action(HISTORY_BACK, [KEY_UP, KEY_PAGEDOWN])
 	_create_input_action(HISTORY_FORWARD, [KEY_DOWN, KEY_PAGEDOWN])
 	
-	add_autoload_singleton(COMMAND_MANAGER_AUTOLOAD, "res://addons/dev_console/command/command_manager.gd")
+	add_autoload_singleton(COMMAND_MANAGER_AUTOLOAD, "res://addons/dev_console/command/command_loader.gd")
 	add_autoload_singleton(CONSOLE_AUTOLOAD, "res://addons/dev_console/console/dev_console.gd")
 
 func _disable_plugin() -> void:

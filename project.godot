@@ -22,7 +22,8 @@ DevConsole="*uid://d22ma7y7dnjqg"
 
 [dev_console]
 
-console/console_vertical_size=100
+console/console_vertical_size=50
+console/pause_when_visible=true
 
 [display]
 

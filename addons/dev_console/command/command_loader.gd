@@ -1,12 +1,12 @@
-extends Node
+extends Loader
 
 static var DIRS : Array[String] = []
-const DEFAULT_COMMANDS_DIR : String = "res://addons/dev_console/resources/"
+const DEFAULT_COMMANDS_DIR : String = "res://addons/dev_console/resources/commands/"
 
 var loaded_commands : Array[CommandNode]
 
 func _ready() -> void:
-	DIRS.append("res://addons/dev_console/resources/")
+	DIRS.append(DEFAULT_COMMANDS_DIR)
 	var user_cmd_dir : String = DevConsolePlugin.get_setting(DevConsolePlugin.COMMAND_LOAD_LOCATION)
 	if !user_cmd_dir.is_empty():
 		DIRS.append(user_cmd_dir)
@@ -22,6 +22,7 @@ func _load(dir : String, type : Script, on_success : Callable = Callable()) -> A
 		
 		var resource : Resource = load(dir.path_join(entry))
 		if is_instance_of(resource, type):
+			
 			on_success.call(resource)
 			found.append(resource)
 	

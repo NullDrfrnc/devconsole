@@ -1,0 +1,38 @@
+class_name HistoryFeature extends ConsoleFeature
+
+var MAX_SIZE : int = 0
+
+var _history : Array[String] = []
+var _index : int = -1
+
+func _attach() -> void:
+	MAX_SIZE = DevConsolePlugin.get_setting(DevConsolePlugin.HISTORY_SIZE)
+
+func _input(event : InputEvent) -> bool:
+	if event.is_action_pressed(DevConsolePlugin.HISTORY_BACK):
+		_select_history(1)
+		return true
+	if event.is_action_pressed(DevConsolePlugin.HISTORY_FORWARD):
+		_select_history(-1)
+		return true
+	
+	return false
+
+func _before_command(ctx : CommandContext) -> bool:
+	_index = -1
+	_history.push_front(ctx.input)
+	if _history.size() > MAX_SIZE:
+		_history.pop_back()
+	
+	return true
+
+func _select_history(amount : int) -> void:
+	if _history.is_empty():
+		return
+	
+	_index = clampi(_index + amount, -1, _history.size() -1)
+	var cmd = ""
+	if _index != -1:
+		cmd = _history[_index]
+	
+	console.cmd_input.text = cmd

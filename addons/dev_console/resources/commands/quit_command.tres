@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="CommandLiteral" format=3 uid="uid://k5gj7f7nloe3"]
 
 [ext_resource type="Script" uid="uid://dvh4jbn02mkk8" path="res://addons/dev_console/command/nodes/command_node.gd" id="1_8grir"]
-[ext_resource type="Script" uid="uid://dnv54gl2ndx87" path="res://addons/dev_console/resources/quit_command_action.gd" id="1_idttt"]
+[ext_resource type="Script" uid="uid://dnv54gl2ndx87" path="res://addons/dev_console/resources/commands/quit_command_action.gd" id="1_idttt"]
 [ext_resource type="Script" uid="uid://drqfl21smvxkf" path="res://addons/dev_console/command/nodes/command_literal.gd" id="2_idttt"]
 
 [sub_resource type="Resource" id="Resource_glv2v"]

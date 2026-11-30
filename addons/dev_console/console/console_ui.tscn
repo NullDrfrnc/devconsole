@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://dcogg3f4njv4q"]
+
+[ext_resource type="Theme" uid="uid://bso8nb0ihyilr" path="res://addons/dev_console/console/styling/default_console_theme.tres" id="1_pej0h"]
+
+[node name="ConsoleUi" type="Control" unique_id=1220975660]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("1_pej0h")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1692295591]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="VBoxContainer" unique_id=1840734160]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ConsoleOutput" type="RichTextLabel" parent="VBoxContainer/Panel" unique_id=374729558]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+bbcode_enabled = true
+scroll_following = true
+
+[node name="ConsoleInput" type="LineEdit" parent="VBoxContainer" unique_id=650045568]
+unique_name_in_owner = true
+layout_mode = 2
+keep_editing_on_text_submit = true
