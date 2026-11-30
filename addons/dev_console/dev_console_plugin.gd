@@ -27,6 +27,10 @@ static var CONSOLE_VERTICAL_SIZE : Setting = Setting.new(
 	"dev_console/console/console_vertical_size",
 	25
 )
+static var PAUSE_WHEN_VISIBLE : Setting = Setting.new(
+	"dev_console/console/pause_when_visible",
+	false
+)
 
 func _enable_plugin() -> void:
 	_create_input_action(TOGGLE_CONSOLE, [KEY_QUOTELEFT])
@@ -44,6 +48,7 @@ func _enter_tree() -> void:
 	_create_project_setting(COMMAND_LOAD_LOCATION, TYPE_STRING)
 	_create_project_setting(HISTORY_SIZE)
 	_create_project_setting(CONSOLE_VERTICAL_SIZE, TYPE_INT)
+	_create_project_setting(PAUSE_WHEN_VISIBLE, TYPE_BOOL)
 
 func _create_project_setting(
 		setting : Setting, 

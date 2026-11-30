@@ -19,6 +19,7 @@ var _history : Array[String] = []
 var _selected_history_index : int = -1
 
 func _init() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	_max_history_size = DevConsolePlugin.get_setting(DevConsolePlugin.HISTORY_SIZE)
 	_console_vertical_height = DevConsolePlugin.get_setting(DevConsolePlugin.CONSOLE_VERTICAL_SIZE)
 	if _console_vertical_height > 100:
@@ -44,6 +45,10 @@ func toggle_visible() -> void:
 	visible = not visible
 	if visible:
 		cmd_input.grab_focus()
+		if ProjectSettings.get("dev_console/console/pause_when_visible"):
+			get_tree().paused = true
+	elif ProjectSettings.get("dev_console/console/pause_when_visible"):
+		get_tree().paused = false
 
 func _process_cmd(cmd_str : String) -> void:
 	var tokens : PackedStringArray = cmd_str.strip_edges().split(' ', false)
