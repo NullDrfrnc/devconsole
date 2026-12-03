@@ -1,6 +1,12 @@
-class_name ConsoleFeature extends RefCounted
+@tool
+class_name ConsoleFeature extends Resource
+
+@export var settings : Array[Setting] = []
 
 var console : DevConsole
+
+func _apply_settings() -> void:
+	pass
 
 func _visibility_changed(is_visible : bool) -> void:
 	pass

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="HistoryFeature" format=3 uid="uid://rxn7nnq6m2tp"]
+
+[ext_resource type="Script" uid="uid://ccp10ru1yv4t3" path="res://addons/dev_console/resources/console_features/history_feature.gd" id="1_14sfn"]
+[ext_resource type="Script" uid="uid://bcsi3gl23cmmt" path="res://addons/dev_console/setting.gd" id="2_4ev7c"]
+
+[resource]
+script = ExtResource("1_14sfn")
+metadata/_custom_type_script = "uid://ccp10ru1yv4t3"

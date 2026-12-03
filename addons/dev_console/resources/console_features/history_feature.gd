@@ -1,3 +1,4 @@
+@tool
 class_name HistoryFeature extends ConsoleFeature
 
 var MAX_SIZE : int = 0
@@ -5,8 +6,16 @@ var MAX_SIZE : int = 0
 var _history : Array[String] = []
 var _index : int = -1
 
+static var HISTORY_SIZE : Setting = Setting.new(
+	["console", "history", "history_size"],
+	100
+)
+
+func _apply_settings() -> void:
+	settings.append(HISTORY_SIZE)
+
 func _attach() -> void:
-	MAX_SIZE = DevConsolePlugin.get_setting(DevConsolePlugin.HISTORY_SIZE)
+	MAX_SIZE = DevConsolePlugin.get_setting(HISTORY_SIZE)
 
 func _input(event : InputEvent) -> bool:
 	if event.is_action_pressed(DevConsolePlugin.HISTORY_BACK):

@@ -23,8 +23,8 @@ func _init() -> void:
 func _ready() -> void:
 	_setup_console()
 	
-	add_feature(PauseFeature.new())
-	add_feature(HistoryFeature.new())
+	for feature in ConsoleFeatureLoader.loaded_console_features.duplicate():
+		add_feature(feature)
 
 ## Features
 
@@ -80,7 +80,7 @@ func _process_cmd(cmd_str : String) -> void:
 		if !f._before_command(ctx):
 			return
 	
-	var result : CommandResult = _parse_command(CommandManager.loaded_commands, tokens, ctx)
+	var result : CommandResult = _parse_command(CommandLoader.loaded_commands, tokens, ctx)
 	
 	print_text([result.message])
 	
