@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="CommandArgument" format=3 uid="uid://s3knt6tdky1s"]
 
 [ext_resource type="Script" uid="uid://dvh4jbn02mkk8" path="res://addons/dev_console/command/nodes/command_node.gd" id="1_560fm"]
-[ext_resource type="Script" uid="uid://cy2aaurnaarmg" path="res://resources/commands/cube_command/subcommands/cube_speed_command.gd" id="1_a803v"]
+[ext_resource type="Script" uid="uid://cy2aaurnaarmg" path="res://resources/commands/cube_command/subcommands/speed/cube_speed_command.gd" id="1_a803v"]
 [ext_resource type="Script" uid="uid://jjef180fl8i2" path="res://addons/dev_console/command/nodes/command_argument.gd" id="2_a803v"]
 
 [sub_resource type="Resource" id="Resource_jcrdg"]

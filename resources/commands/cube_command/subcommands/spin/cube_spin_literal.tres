@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CommandLiteral" format=3 uid="uid://dddi86yabo2jg"]
+
+[ext_resource type="Script" uid="uid://dvh4jbn02mkk8" path="res://addons/dev_console/command/nodes/command_node.gd" id="1_nrm6d"]
+[ext_resource type="Script" uid="uid://ch5p0i7wucvsr" path="res://resources/commands/cube_command/subcommands/spin/cube_spin_command.gd" id="1_tu8yb"]
+[ext_resource type="Script" uid="uid://drqfl21smvxkf" path="res://addons/dev_console/command/nodes/command_literal.gd" id="2_0egiw"]
+[ext_resource type="Resource" uid="uid://befwvfd37lbnx" path="res://resources/commands/cube_command/subcommands/spin/cube_spin_argument.tres" id="3_vojie"]
+
+[sub_resource type="Resource" id="Resource_n03yl"]
+script = ExtResource("1_tu8yb")
+metadata/_custom_type_script = "uid://ch5p0i7wucvsr"
+
+[resource]
+script = ExtResource("2_0egiw")
+literal = "spin"
+children = Array[ExtResource("1_nrm6d")]([ExtResource("3_vojie")])
+action = SubResource("Resource_n03yl")
+metadata/_custom_type_script = "uid://drqfl21smvxkf"

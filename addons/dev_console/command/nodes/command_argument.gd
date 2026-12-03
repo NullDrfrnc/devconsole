@@ -18,7 +18,7 @@ func parse(token : String, ctx : CommandContext) -> bool:
 				return false
 			ctx.arguments[arg_name] = token.to_float()
 		Type.BOOL:
-			if token != "true" || token != "false":
+			if token != "true" && token != "false":
 				return false
 			ctx.arguments[arg_name] = token == "true"
 	
