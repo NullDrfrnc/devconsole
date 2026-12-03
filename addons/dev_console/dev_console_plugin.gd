@@ -15,22 +15,42 @@ static var CONSOLE_AUTOLOAD : String = "DevConsole"
 static var TOGGLE_CONSOLE : String = "toggle_console"
 static var HISTORY_BACK : String = "console_history_back"
 static var HISTORY_FORWARD : String = "console_history_forward"
-static var COMMAND_LOAD_LOCATION : Setting = Setting.new(
-	"dev_console/command/command_load_location",
-	"res://resources/commands/"
-	)
+
+## Console Settings
+## - General
+
 static var HISTORY_SIZE : Setting = Setting.new(
-	"dev_console/console/history_size",
+	"dev_console/console/general/history_size",
 	100
 )
 static var CONSOLE_VERTICAL_SIZE : Setting = Setting.new(
-	"dev_console/console/console_vertical_size",
+	"dev_console/console/general/console_vertical_size",
 	25
 )
 static var PAUSE_WHEN_VISIBLE : Setting = Setting.new(
-	"dev_console/console/pause_when_visible",
+	"dev_console/console/general/pause_when_visible",
 	false
 )
+
+## - Console Features
+
+static var CONSOLE_FEATURE_LOAD_LOCATION : Setting = Setting.new(
+		"dev_console/console/console_feature/console_feature_load_location",
+		"res://resources/console_features/"
+)
+
+## Command Settings
+
+static var COMMAND_PREFIX : Setting = Setting.new(
+		"dev_console/command/general/command_prefix",
+		""
+)
+
+static var COMMAND_LOAD_LOCATION : Setting = Setting.new(
+		"dev_console/command/general/command_load_location",
+		"res://resources/commands/"
+)
+
 
 func _enable_plugin() -> void:
 	_create_input_action(TOGGLE_CONSOLE, [KEY_QUOTELEFT])
@@ -45,13 +65,17 @@ func _disable_plugin() -> void:
 	remove_autoload_singleton(COMMAND_MANAGER_AUTOLOAD)
 
 func _enter_tree() -> void:
-	_create_project_setting(COMMAND_LOAD_LOCATION, TYPE_STRING)
-	_create_project_setting(HISTORY_SIZE)
+	_create_project_setting(HISTORY_SIZE, TYPE_INT)
 	_create_project_setting(CONSOLE_VERTICAL_SIZE, TYPE_INT)
 	_create_project_setting(PAUSE_WHEN_VISIBLE, TYPE_BOOL)
+	
+	_create_project_setting(CONSOLE_FEATURE_LOAD_LOCATION, TYPE_STRING)
+
+	_create_project_setting(COMMAND_LOAD_LOCATION, TYPE_STRING)
+	_create_project_setting(COMMAND_PREFIX, TYPE_STRING)
 
 func _create_project_setting(
-		setting : Setting, 
+		setting : Setting,
 		type : Variant.Type = TYPE_NIL, 
 		hint : PropertyHint = PROPERTY_HINT_NONE,
 		hint_string : String = "",

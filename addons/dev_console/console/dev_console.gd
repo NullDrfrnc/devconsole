@@ -12,6 +12,8 @@ var cmd_input  : LineEdit
 
 const CONSOLE_SCENE : PackedScene = preload("uid://dcogg3f4njv4q")
 
+var command_prefix : String
+
 var _features : Array[ConsoleFeature] = []
 
 func _init() -> void:
@@ -62,9 +64,14 @@ func toggle_visible() -> void:
 ## Commands
 
 func _process_cmd(cmd_str : String) -> void:
-	var tokens : PackedStringArray = cmd_str.strip_edges().split(' ', false)
+	if command_prefix != "" && !cmd_str.begins_with(command_prefix):
+		print_result(CommandResult.error(TextComponent.error("Commands should start with the prefix: %s" % command_prefix)))
+		return
+	
+	var tokens : PackedStringArray = cmd_str.trim_prefix(command_prefix).strip_edges().split(' ', false)
 	if tokens.is_empty():
-		return CommandResult.error(TextComponent.error("Empty command"))
+		print_result(CommandResult.error(TextComponent.error("Empty command")))
+		return
 	
 	var ctx = CommandContext.new(self, get_tree())
 	ctx.input = _get_cmd_from_tokens(tokens)
@@ -92,7 +99,7 @@ func _parse_command(nodes : Array[CommandNode], tokens : PackedStringArray, ctx 
 			return _run(node, ctx)
 		
 		# Continue walking the chain untill you hit the end
-		var next_in_chain = _parse_command(node.children, tokens, ctx, index + 1)
+		var next_in_chain : CommandResult = _parse_command(node.children, tokens, ctx, index + 1)
 		if next_in_chain:
 			return next_in_chain
 	
@@ -118,6 +125,9 @@ func print_text(lines : Array[TextComponent], print_to_godot : bool = false):
 	if print_to_godot:
 		print(normal)
 
+func print_result(result : CommandResult) -> void:
+	print_text([result.message])
+
 func _get_cmd_from_tokens(tokens : PackedStringArray) -> String:
 	var cmd : String = ""
 	for token in tokens:
@@ -127,6 +137,8 @@ func _get_cmd_from_tokens(tokens : PackedStringArray) -> String:
 
 func _setup_console() -> void:
 	hide()
+	
+	command_prefix = DevConsolePlugin.get_setting(DevConsolePlugin.COMMAND_PREFIX)
 	
 	cmd_root = CONSOLE_SCENE.instantiate()
 	add_child(cmd_root)
