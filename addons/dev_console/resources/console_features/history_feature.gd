@@ -7,7 +7,7 @@ var _history : Array[String] = []
 var _index : int = -1
 
 static var HISTORY_SIZE : Setting = Setting.new(
-	["console", "console_feature", "history", "history_size"],
+	["console", "console_features", "history", "history_size"],
 	100
 )
 

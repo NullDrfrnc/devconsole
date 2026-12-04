@@ -4,7 +4,7 @@ class_name PauseFeature extends ConsoleFeature
 var should_pause_on_visible : bool = false
 
 static var PAUSE_WHEN_VISIBLE : Setting = Setting.new(
-		["console", "console_feature", "pause", "pause_when_visible"],
+		["console", "console_features", "pause", "pause_when_visible"],
 		false
 )
 

@@ -27,11 +27,6 @@ static var CONSOLE_FEATURE_LOAD_LOCATION : Setting = Setting.new(
 
 ## Command Settings
 
-static var COMMAND_PREFIX : Setting = Setting.new(
-		["command", "general", "command_prefix"],
-		""
-)
-
 static var COMMAND_LOAD_LOCATION : Setting = Setting.new(
 		["command", "general", "command_load_location"],
 		"res://resources/commands/"
@@ -53,11 +48,9 @@ func _disable_plugin() -> void:
 
 func _enter_tree() -> void:
 	_create_project_setting(CONSOLE_VERTICAL_SIZE)
-	
 	_create_project_setting(CONSOLE_FEATURE_LOAD_LOCATION)
-	_create_project_setting(COMMAND_LOAD_LOCATION)
-	_create_project_setting(COMMAND_PREFIX)
-	
+
+	_create_project_setting(COMMAND_LOAD_LOCATION)	
 	_create_console_feature_settings()
 
 func _create_project_setting(

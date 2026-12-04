@@ -22,9 +22,6 @@ func _init() -> void:
 
 func _ready() -> void:
 	_setup_console()
-	
-	for feature in ConsoleFeatureLoader.loaded_console_features.duplicate():
-		add_feature(feature)
 
 ## Features
 
@@ -138,7 +135,10 @@ func _get_cmd_from_tokens(tokens : PackedStringArray) -> String:
 func _setup_console() -> void:
 	hide()
 	
-	command_prefix = DevConsolePlugin.get_setting(DevConsolePlugin.COMMAND_PREFIX)
+	for feature in ConsoleFeatureLoader.loaded_console_features.duplicate():
+		add_feature(feature)
+	
+	command_prefix = DevConsolePlugin.get_setting(CommandPrefixFeature.COMMAND_PREFIX)
 	
 	cmd_root = CONSOLE_SCENE.instantiate()
 	add_child(cmd_root)

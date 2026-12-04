@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="CommandPrefixFeature" format=3 uid="uid://ctx4rapdu4nj4"]
+
+[ext_resource type="Script" uid="uid://klpnr6n4u4ym" path="res://addons/dev_console/resources/console_features/command_prefix_feature.gd" id="1_c72pk"]
+[ext_resource type="Script" uid="uid://bcsi3gl23cmmt" path="res://addons/dev_console/setting.gd" id="2_5pbdn"]
+
+[resource]
+script = ExtResource("1_c72pk")
