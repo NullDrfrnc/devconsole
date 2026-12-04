@@ -7,7 +7,7 @@ var _history : Array[String] = []
 var _index : int = -1
 
 static var HISTORY_SIZE : Setting = Setting.new(
-	["console", "history", "history_size"],
+	["console", "console_feature", "history", "history_size"],
 	100
 )
 
@@ -40,7 +40,7 @@ func _select_history(amount : int) -> void:
 		return
 	
 	_index = clampi(_index + amount, -1, _history.size() -1)
-	var cmd = ""
+	var cmd : String = ""
 	if _index != -1:
 		cmd = _history[_index]
 	

@@ -73,7 +73,7 @@ func _process_cmd(cmd_str : String) -> void:
 		print_result(CommandResult.error(TextComponent.error("Empty command")))
 		return
 	
-	var ctx = CommandContext.new(self, get_tree())
+	var ctx : CommandContext = CommandContext.new(self, get_tree())
 	ctx.input = _get_cmd_from_tokens(tokens)
 	
 	for f in _features.duplicate():

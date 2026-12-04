@@ -17,10 +17,6 @@ static var CONSOLE_VERTICAL_SIZE : Setting = Setting.new(
 	25,
 	TYPE_FLOAT
 )
-static var PAUSE_WHEN_VISIBLE : Setting = Setting.new(
-	["console", "general", "pause_when_visible"],
-	false
-)
 
 ## - Console Features
 
@@ -57,7 +53,6 @@ func _disable_plugin() -> void:
 
 func _enter_tree() -> void:
 	_create_project_setting(CONSOLE_VERTICAL_SIZE)
-	_create_project_setting(PAUSE_WHEN_VISIBLE)
 	
 	_create_project_setting(CONSOLE_FEATURE_LOAD_LOCATION)
 	_create_project_setting(COMMAND_LOAD_LOCATION)
@@ -91,26 +86,15 @@ func _create_console_feature_settings() -> void:
 	var dirs : Array[String] = ["res://addons/dev_console/resources/console_features/", _get_setting_path(CONSOLE_FEATURE_LOAD_LOCATION)]
 	var found : Array[ConsoleFeature] = []
 	
+	var console_feature_loader : Loader = Loader.new()
+	
 	for dir in dirs:
-		found.append_array(_load_console_feature(dir))
+		found.append_array(console_feature_loader._load(dir, ConsoleFeature))
 	
 	for console_feature in found:
 		console_feature._apply_settings()
 		for setting in console_feature.settings:
 			_create_project_setting(setting)
-
-func _load_console_feature(dir : String) -> Array[ConsoleFeature]:
-	var found : Array[ConsoleFeature] = []
-	for entry in ResourceLoader.list_directory(dir):
-		if entry.ends_with('/'):
-			found.append_array(_load_console_feature(dir.path_join(entry.trim_suffix('/'))))
-			continue
-		
-		var resource : Resource = load(dir.path_join(entry))
-		if is_instance_of(resource, ConsoleFeature):
-			found.append(resource);
-	
-	return found
 
 static func _get_setting_path(setting : Setting) -> String:
 	var path : String = "dev_console"

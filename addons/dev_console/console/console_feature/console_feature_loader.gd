@@ -1,9 +1,9 @@
 extends Loader
 
 static var DIRS : Array[String] = []
-const DEFAULT_COMMANDS_DIR : String = "res://addons/dev_console/resources/command_features/"
+const DEFAULT_COMMANDS_DIR : String = "res://addons/dev_console/resources/console_features/"
 
-var loaded_console_features : Array[ConsoleFeature]
+var loaded_console_features : Array[ConsoleFeature] = []
 
 func _ready() -> void:
 	DIRS.append(DEFAULT_COMMANDS_DIR)

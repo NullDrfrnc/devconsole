@@ -9,7 +9,8 @@ func _load(dir : String, type : Script, on_success : Callable = Callable()) -> A
 		
 		var resource : Resource = load(dir.path_join(entry))
 		if is_instance_of(resource, type):
-			on_success.call(resource)
+			if on_success:
+				on_success.call(resource)
 			found.append(resource);
 	
 	return found
