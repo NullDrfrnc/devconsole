@@ -61,19 +61,23 @@ func toggle_visible() -> void:
 ## Commands
 
 func _process_cmd(cmd_str : String) -> void:
-	if command_prefix != "" && !cmd_str.begins_with(command_prefix):
-		print_result(CommandResult.error(TextComponent.error("Commands should start with the prefix: %s" % command_prefix)))
-		return
+	var _duplicated_features : Array[ConsoleFeature] = _features.duplicate()
 	
-	var tokens : PackedStringArray = cmd_str.trim_prefix(command_prefix).strip_edges().split(' ', false)
+	for f in _duplicated_features:
+		f._before_parse(cmd_str)
+	
+	var tokens : PackedStringArray = cmd_str.strip_edges().split(' ', false)
 	if tokens.is_empty():
 		print_result(CommandResult.error(TextComponent.error("Empty command")))
 		return
 	
+	for f in _duplicated_features:
+		tokens = f._after_parse(tokens)
+	
 	var ctx : CommandContext = CommandContext.new(self, get_tree())
 	ctx.input = _get_cmd_from_tokens(tokens)
 	
-	for f in _features.duplicate():
+	for f in _duplicated_features:
 		if !f._before_command(ctx):
 			return
 	
@@ -81,7 +85,7 @@ func _process_cmd(cmd_str : String) -> void:
 	
 	print_text([result.message])
 	
-	for f in _features.duplicate():
+	for f in _duplicated_features:
 		f._after_command(ctx, result)
 
 func _parse_command(nodes : Array[CommandNode], tokens : PackedStringArray, ctx : CommandContext, index : int = 0) -> CommandResult:

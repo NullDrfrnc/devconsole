@@ -24,11 +24,18 @@ func _detach() -> void:
 func _input(event : InputEvent) -> bool:
 	return false
 
+## Called before the initial parsing of the command string to tokens
+func _before_parse(ctx : ConsoleFeatureContext) -> void:
+	pass
+
+## Called after the initial parsing of the command string to tokens
+func _after_parse(ctx : ConsoleFeatureContext) -> void:
+	pass
+
 ## Called before the execution of a command
-## return false to cancel the commands execution
-func _before_command(ctx : CommandContext) -> bool:
-	return true
+func _before_command(ctx : ConsoleFeatureContext) -> void:
+	pass
 
 ## Called after the execution of a command
-func _after_command(ctx : CommandContext, result : CommandResult) -> void:
+func _after_command(ctx : ConsoleFeatureContext) -> void:
 	pass

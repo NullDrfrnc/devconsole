@@ -1,4 +1,4 @@
-﻿@tool
+@tool
 class_name CommandPrefixFeature extends ConsoleFeature
 
 static var COMMAND_PREFIX : Setting = Setting.new(
@@ -13,6 +13,10 @@ func _attach() -> void:
 
 func _apply_settings() -> void:
 	settings.append(COMMAND_PREFIX)
+
+func _before_parse(cmd_string : String) -> String:
+	
+	return cmd_string
 
 func _before_command(ctx : CommandContext) -> bool:
 	return !ctx.input.begins_with(cmd_prefix)
