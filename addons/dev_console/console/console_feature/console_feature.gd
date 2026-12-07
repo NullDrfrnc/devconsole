@@ -1,14 +1,18 @@
 @tool
 class_name ConsoleFeature extends Resource
 
+class HOOKS:
+	const VISIBILITY_CHANGED : StringName = &"_visibility_changed"
+	const BEFORE_PARSE : StringName = &"_before_parse"
+	const AFTER_PARSE : StringName = &"_after_parse"
+	const BEFORE_COMMAND : StringName = &"_before_command"
+	const AFTER_COMMAND : StringName = &"_after_command"
+
 @export var settings : Array[Setting] = []
 
-var console : DevConsole
+var console : DevConsoleNode
 
 func _apply_settings() -> void:
-	pass
-
-func _visibility_changed(is_visible : bool) -> void:
 	pass
 
 ## Called when a feature is added/attached to the console. Connect signals, load settings etc in here

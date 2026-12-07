@@ -6,17 +6,18 @@ static var COMMAND_PREFIX : Setting = Setting.new(
 		""
 )
 
-var cmd_prefix : String = ""
+var _prefix : String = ""
 
 func _attach() -> void:
-	cmd_prefix = DevConsolePlugin.get_setting(COMMAND_PREFIX)
+	_prefix = DevConsolePlugin.get_setting(COMMAND_PREFIX)
 
 func _apply_settings() -> void:
 	settings.append(COMMAND_PREFIX)
 
-func _before_parse(cmd_string : String) -> String:
+func _before_parse(ctx : ConsoleFeatureContext) -> void:
+	var text : String = ctx.raw_input.strip_edges()
 	
-	return cmd_string
-
-func _before_command(ctx : CommandContext) -> bool:
-	return !ctx.input.begins_with(cmd_prefix)
+	if text.begins_with(_prefix):
+		ctx.raw_input = text.trim_prefix(_prefix)
+	else:
+		ctx.cancel(TextComponent.error("Commands must start with '%s'" % _prefix))

@@ -1,5 +1,11 @@
 class_name DevConsoleNode extends CanvasLayer
 
+var _command_loader : Node:
+	get: return get_node_or_null("/root/CommandLoader")
+
+var _console_feature_loader : Node:
+	get: return get_node_or_null("/root/ConsoleFeatureLoader")
+
 # Control
 # └─ VBoxContainer
 #    ├─ Panel
@@ -12,8 +18,6 @@ var cmd_input  : LineEdit
 
 const CONSOLE_SCENE : PackedScene = preload("uid://dcogg3f4njv4q")
 
-var command_prefix : String
-
 var _features : Array[ConsoleFeature] = []
 
 func _init() -> void:
@@ -23,6 +27,10 @@ func _init() -> void:
 func _ready() -> void:
 	_setup_console()
 
+func _exit_tree() -> void:
+	for f in _features.duplicate():
+		remove_feature(f)
+
 ## Features
 
 func add_feature(feature : ConsoleFeature) -> void:
@@ -30,13 +38,17 @@ func add_feature(feature : ConsoleFeature) -> void:
 	_features.append(feature)
 	feature._attach()
 
-func remove_feature() -> void:
-	pass
+func remove_feature(feature : ConsoleFeature) -> void:
+	if _features.has(feature):
+		feature._detach()
+		_features.erase(feature)
+		feature.console = null
 
 func _input(event : InputEvent) -> void:
 	if event.is_action_pressed("toggle_console"):
 		toggle_visible()
 		get_viewport().set_input_as_handled()
+		return
 	
 	if not visible:
 		return
@@ -46,75 +58,89 @@ func _input(event : InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			return
 
-func _on_text_changed(new_text : String) -> void:
-	for f in _features.duplicate():
-		f._text_changed(new_text)
-
 func toggle_visible() -> void:
 	visible = not visible
 	if visible:
 		cmd_input.grab_focus()
-	
-	for f in _features.duplicate():
-		f._visibility_changed(visible)
 
 ## Commands
 
 func _process_cmd(cmd_str : String) -> void:
-	var _duplicated_features : Array[ConsoleFeature] = _features.duplicate()
+	var pipeline : ConsoleFeatureContext = ConsoleFeatureContext.new(
+		cmd_str
+	)
 	
-	for f in _duplicated_features:
-		f._before_parse(cmd_str)
+	if !_dispatch_hook(ConsoleFeature.HOOKS.BEFORE_PARSE, pipeline):
+		_print_cancel(pipeline)
+		return
 	
-	var tokens : PackedStringArray = cmd_str.strip_edges().split(' ', false)
-	if tokens.is_empty():
+	pipeline.tokens = pipeline.raw_input.strip_edges().split(' ', false)
+	if pipeline.tokens.is_empty():
 		print_result(CommandResult.error(TextComponent.error("Empty command")))
 		return
 	
-	for f in _duplicated_features:
-		tokens = f._after_parse(tokens)
+	if !_dispatch_hook(ConsoleFeature.HOOKS.AFTER_PARSE, pipeline):
+		_print_cancel(pipeline)
+		return
 	
-	var ctx : CommandContext = CommandContext.new(self, get_tree())
-	ctx.input = _get_cmd_from_tokens(tokens)
+	pipeline.command_context = CommandContext.new(
+		self, 
+		get_tree(), 
+		" ".join(pipeline.tokens)
+	)
 	
-	for f in _duplicated_features:
-		if !f._before_command(ctx):
-			return
+	if !_dispatch_hook(ConsoleFeature.HOOKS.BEFORE_COMMAND, pipeline):
+		_print_cancel(pipeline)
+		return
 	
-	var result : CommandResult = _parse_command(CommandLoader.loaded_commands, tokens, ctx)
+	var result := _execute_command(_command_loader.loaded_commands, pipeline.tokens, pipeline.command_context)
+	if !result:
+		result = CommandResult.error(TextComponent.error("Command '%s' is not a known command." % pipeline.command_context.input))
+	pipeline.result = result
 	
-	print_text([result.message])
+	print_text([pipeline.result.message])
 	
-	for f in _duplicated_features:
-		f._after_command(ctx, result)
+	_dispatch_hook(ConsoleFeature.HOOKS.AFTER_COMMAND, pipeline)
 
-func _parse_command(nodes : Array[CommandNode], tokens : PackedStringArray, ctx : CommandContext, index : int = 0) -> CommandResult:
+func _execute_command(nodes : Array[CommandNode], tokens : PackedStringArray, ctx : CommandContext, index : int = 0) -> CommandResult:
 	for node in nodes:
+		var args_before : Dictionary[String, Variant] = ctx.arguments.duplicate()
+		
 		if !node.parse(tokens[index], ctx):
-			# Node doesn't match, continue searching
+			ctx.arguments = args_before
 			continue
 		
-		# If the token is the last one in the chain, attempt to execute the command
-		var is_last : bool = index == tokens.size() - 1
-		if is_last:
-			return _run(node, ctx)
+		if index == tokens.size() - 1:
+			return _execute_node(node, ctx)
 		
-		# Continue walking the chain untill you hit the end
-		var next_in_chain : CommandResult = _parse_command(node.children, tokens, ctx, index + 1)
+		var next_in_chain : CommandResult = _execute_command(node.children, tokens, ctx, index + 1)
 		if next_in_chain:
 			return next_in_chain
+		
+		ctx.arguments = args_before
 	
-	# Command was not in the list of loaded commands
-	return CommandResult.error(TextComponent.error("Command '%s' is not a known command." % ctx.input))
+	# No matches
+	return null
 
-func _run(node : CommandNode, ctx : CommandContext) -> CommandResult:
+func _execute_node(node : CommandNode, ctx : CommandContext) -> CommandResult:
 	if !node.action:
 		return CommandResult.error(TextComponent.error("Could not execute command '%s'" % ctx.input))
 	return node.action.execute(ctx)
 
-## Printing and Parsing
+func _dispatch_hook(method : StringName, ctx : ConsoleFeatureContext) -> bool:
+	for f in _features.duplicate():
+		f.call(method, ctx)
+		if ctx.cancelled:
+			return false
+	return true
 
-func print_text(lines : Array[TextComponent], print_to_godot : bool = false):
+## Output
+
+func _print_cancel(ctx : ConsoleFeatureContext) -> void:
+	if ctx.reason:
+		print_result(CommandResult.error(ctx.reason))
+
+func print_text(lines : Array[TextComponent], print_to_godot : bool = false) -> void:
 	var bbcode : String = ""
 	var normal : String = ""
 	
@@ -129,20 +155,8 @@ func print_text(lines : Array[TextComponent], print_to_godot : bool = false):
 func print_result(result : CommandResult) -> void:
 	print_text([result.message])
 
-func _get_cmd_from_tokens(tokens : PackedStringArray) -> String:
-	var cmd : String = ""
-	for token in tokens:
-		cmd += "%s " % token
-	
-	return cmd.trim_suffix(" ")
-
 func _setup_console() -> void:
 	hide()
-	
-	for feature in ConsoleFeatureLoader.loaded_console_features.duplicate():
-		add_feature(feature)
-	
-	command_prefix = DevConsolePlugin.get_setting(CommandPrefixFeature.COMMAND_PREFIX)
 	
 	cmd_root = CONSOLE_SCENE.instantiate()
 	add_child(cmd_root)
@@ -158,3 +172,6 @@ func _setup_console() -> void:
 	
 	cmd_input.text_submitted.connect(cmd_input.clear.unbind(1))
 	cmd_input.text_submitted.connect(_process_cmd)
+	
+	for feature in _console_feature_loader.loaded_console_features.duplicate():
+		add_feature(feature)

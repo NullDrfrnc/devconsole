@@ -21,5 +21,5 @@ func reload() -> void:
 func _error(err_msg : String, log_to_dev_console : bool = true) -> void:
 	var full : String = "[Loader] %s" % err_msg
 	push_error(full)
-	if(log_to_dev_console):
-		DevConsole.print_text([DevConsole._error_text(full)])
+	#if(log_to_dev_console):
+		#DevConsole.print_text([DevConsole._error_text(full)])

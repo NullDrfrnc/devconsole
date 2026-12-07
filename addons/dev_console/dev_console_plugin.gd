@@ -21,7 +21,7 @@ static var CONSOLE_VERTICAL_SIZE : Setting = Setting.new(
 ## - Console Features
 
 static var CONSOLE_FEATURE_LOAD_LOCATION : Setting = Setting.new(
-		["console", "console_feature", "console_feature_load_location"],
+		["console", "console_features", "console_feature_load_location"],
 		"res://resources/console_features/"
 )
 

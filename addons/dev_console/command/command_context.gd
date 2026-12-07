@@ -5,9 +5,10 @@ var scene_tree : SceneTree
 var arguments : Dictionary[String, Variant] = {}
 var input : String
 
-func _init(_source : Node, _scene_tree : SceneTree) -> void:
+func _init(_source : Node, _scene_tree : SceneTree, _input : String) -> void:
 	source = _source
 	scene_tree = _scene_tree
+	input = _input
 
 func has_arg(arg_name : String) -> bool:
 	return arguments.has(arg_name)

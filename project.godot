@@ -25,8 +25,7 @@ DevConsole="*uid://d22ma7y7dnjqg"
 
 console/general/console_vertical_size=50
 console/history/history_size=50
-console/console_feature/pause/pause_when_visible=true
-command/console_features/command/command_prefix="#"
+console/console_features/pause/pause_when_visible=true
 
 [display]
 
