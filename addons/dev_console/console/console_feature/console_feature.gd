@@ -11,6 +11,8 @@ class HOOKS:
 @export var settings : Array[Setting] = []
 
 var console : DevConsoleNode
+## Higher value == Earlier loaded
+var priority : int = 0
 
 func _apply_settings() -> void:
 	pass

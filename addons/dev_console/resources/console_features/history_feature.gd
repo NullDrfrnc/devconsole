@@ -16,6 +16,7 @@ func _apply_settings() -> void:
 
 func _attach() -> void:
 	MAX_SIZE = DevConsolePlugin.get_setting(HISTORY_SIZE)
+	priority = 100
 
 func _input(event : InputEvent) -> bool:
 	if event.is_action_pressed(DevConsolePlugin.HISTORY_BACK):
@@ -27,7 +28,7 @@ func _input(event : InputEvent) -> bool:
 	
 	return false
 
-func _before_command(ctx : ConsoleFeatureContext) -> void:
+func _before_parse(ctx : ConsoleFeatureContext) -> void:
 	_index = -1
 	_history.push_front(ctx.raw_input)
 	if _history.size() > MAX_SIZE:

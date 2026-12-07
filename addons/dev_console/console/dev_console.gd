@@ -74,7 +74,7 @@ func _process_cmd(cmd_str : String) -> void:
 		_print_cancel(pipeline)
 		return
 	
-	pipeline.tokens = pipeline.raw_input.strip_edges().split(' ', false)
+	pipeline.tokens = pipeline.input.strip_edges().split(' ', false)
 	if pipeline.tokens.is_empty():
 		print_result(CommandResult.error(TextComponent.error("Empty command")))
 		return
@@ -175,3 +175,5 @@ func _setup_console() -> void:
 	
 	for feature in _console_feature_loader.loaded_console_features.duplicate():
 		add_feature(feature)
+	
+	_features.sort_custom(func (a, b): return a.priority > b.priority)

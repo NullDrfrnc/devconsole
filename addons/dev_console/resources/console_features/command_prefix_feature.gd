@@ -18,6 +18,6 @@ func _before_parse(ctx : ConsoleFeatureContext) -> void:
 	var text : String = ctx.raw_input.strip_edges()
 	
 	if text.begins_with(_prefix):
-		ctx.raw_input = text.trim_prefix(_prefix)
+		ctx.input = text.trim_prefix(_prefix)
 	else:
 		ctx.cancel(TextComponent.error("Commands must start with '%s'" % _prefix))
