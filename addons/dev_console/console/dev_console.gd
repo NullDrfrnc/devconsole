@@ -24,6 +24,8 @@ var cmd_input  : LineEdit
 
 const CONSOLE_SCENE : PackedScene = preload("uid://dcogg3f4njv4q")
 
+var _tokenizer : CommandTokenizer
+
 var _features : Array[ConsoleFeature] = []
 
 func _init() -> void:
@@ -81,9 +83,10 @@ func _process_cmd(cmd_str : String) -> void:
 		_print_cancel(pipeline)
 		return
 	
-	pipeline.tokens = _parse_tokens(pipeline.input)
-	if pipeline.tokens.is_empty():
-		print_result(CommandResult.error(TextComponent.error("Empty command")))
+	pipeline.tokens = _tokenizer.tokenize(pipeline)
+	
+	if pipeline.cancelled:
+		_print_cancel(pipeline)
 		return
 	
 	if !_dispatch_hook(ConsoleFeature.HOOKS.AFTER_PARSE, pipeline):
@@ -108,9 +111,6 @@ func _process_cmd(cmd_str : String) -> void:
 	print_text([pipeline.result.message])
 	
 	_dispatch_hook(ConsoleFeature.HOOKS.AFTER_COMMAND, pipeline)
-
-func _parse_tokens(cmd_string : String) -> PackedStringArray:
-	return []
 
 func _execute_command(nodes : Array[CommandNode], tokens : PackedStringArray, ctx : CommandContext, index : int = 0) -> CommandResult:
 	for node in nodes:
@@ -187,3 +187,4 @@ func _setup_console() -> void:
 		add_feature(feature)
 	
 	_features.sort_custom(func (a, b): return a.priority > b.priority)
+	_tokenizer = CommandTokenizer.new(self)
