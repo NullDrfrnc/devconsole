@@ -23,9 +23,7 @@ DevConsole="*uid://d22ma7y7dnjqg"
 
 [dev_console]
 
-console/general/console_vertical_size=50
 console/history/history_size=50
-command/console_features/command/command_prefix="run this shit plz "
 
 [display]
 

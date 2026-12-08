@@ -45,3 +45,6 @@ func _before_command(ctx : ConsoleFeatureContext) -> void:
 ## Called after the execution of a command
 func _after_command(ctx : ConsoleFeatureContext) -> void:
 	pass
+
+func _get_setting(setting : Setting) -> Variant:
+	return DevConsolePlugin.get_setting(setting)

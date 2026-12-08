@@ -21,15 +21,20 @@ static var CONSOLE_VERTICAL_SIZE : Setting = Setting.new(
 ## - Console Features
 
 static var CONSOLE_FEATURE_LOAD_LOCATION : Setting = Setting.new(
-		["console", "console_features", "console_feature_load_location"],
-		"res://resources/console_features/"
+	["console", "console_features", "console_feature_load_location"],
+	"res://resources/console_features/"
 )
 
 ## Command Settings
 
 static var COMMAND_LOAD_LOCATION : Setting = Setting.new(
-		["command", "general", "command_load_location"],
-		"res://resources/commands/"
+	["command", "general", "command_load_location"],
+	"res://resources/commands/"
+)
+
+static var STRING_ESCAPE_CHAR : Setting = Setting.new(
+	["command", "general", "string_escape_character"],
+	"\\"
 )
 
 func _enable_plugin() -> void:
@@ -50,7 +55,8 @@ func _enter_tree() -> void:
 	_create_project_setting(CONSOLE_VERTICAL_SIZE)
 	_create_project_setting(CONSOLE_FEATURE_LOAD_LOCATION)
 
-	_create_project_setting(COMMAND_LOAD_LOCATION)	
+	_create_project_setting(COMMAND_LOAD_LOCATION)
+	_create_project_setting(STRING_ESCAPE_CHAR)
 	_create_console_feature_settings()
 
 func _create_project_setting(

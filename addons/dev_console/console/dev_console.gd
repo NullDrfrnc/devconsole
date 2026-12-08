@@ -1,5 +1,11 @@
 class_name DevConsoleNode extends CanvasLayer
 
+enum TokenState {
+	BETWEEN_TOKENS,
+	IN_WORD,
+	IN_QUOTE
+}
+
 var _command_loader : Node:
 	get: return get_node_or_null("/root/CommandLoader")
 
@@ -53,7 +59,8 @@ func _input(event : InputEvent) -> void:
 	if not visible:
 		return
 	
-	for f in _features.duplicate():
+	## Update this to use the dispatch functionality, and use .cancel to handle input?
+	for f in _features:
 		if f._input(event):
 			get_viewport().set_input_as_handled()
 			return
@@ -74,7 +81,7 @@ func _process_cmd(cmd_str : String) -> void:
 		_print_cancel(pipeline)
 		return
 	
-	pipeline.tokens = pipeline.input.strip_edges().split(' ', false)
+	pipeline.tokens = _parse_tokens(pipeline.input)
 	if pipeline.tokens.is_empty():
 		print_result(CommandResult.error(TextComponent.error("Empty command")))
 		return
@@ -102,6 +109,9 @@ func _process_cmd(cmd_str : String) -> void:
 	
 	_dispatch_hook(ConsoleFeature.HOOKS.AFTER_COMMAND, pipeline)
 
+func _parse_tokens(cmd_string : String) -> PackedStringArray:
+	return []
+
 func _execute_command(nodes : Array[CommandNode], tokens : PackedStringArray, ctx : CommandContext, index : int = 0) -> CommandResult:
 	for node in nodes:
 		var args_before : Dictionary[String, Variant] = ctx.arguments.duplicate()
@@ -128,7 +138,7 @@ func _execute_node(node : CommandNode, ctx : CommandContext) -> CommandResult:
 	return node.action.execute(ctx)
 
 func _dispatch_hook(method : StringName, ctx : ConsoleFeatureContext) -> bool:
-	for f in _features.duplicate():
+	for f in _features:
 		f.call(method, ctx)
 		if ctx.cancelled:
 			return false
@@ -173,7 +183,7 @@ func _setup_console() -> void:
 	cmd_input.text_submitted.connect(cmd_input.clear.unbind(1))
 	cmd_input.text_submitted.connect(_process_cmd)
 	
-	for feature in _console_feature_loader.loaded_console_features.duplicate():
+	for feature in _console_feature_loader.loaded_console_features:
 		add_feature(feature)
 	
 	_features.sort_custom(func (a, b): return a.priority > b.priority)
