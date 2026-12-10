@@ -1,5 +1,5 @@
 @tool
-class_name ConsoleFeature extends Resource
+class_name ConsoleFeature
 
 class HOOKS:
 	const VISIBILITY_CHANGED : StringName = &"_visibility_changed"
@@ -8,7 +8,7 @@ class HOOKS:
 	const BEFORE_COMMAND : StringName = &"_before_command"
 	const AFTER_COMMAND : StringName = &"_after_command"
 
-@export var settings : Array[Setting] = []
+var settings : Array[Setting] = []
 
 var console : DevConsoleNode
 ## Higher value == Earlier loaded

@@ -2,8 +2,12 @@ class_name CommandArgument extends CommandNode
 
 enum Type { STRING, INT, FLOAT, BOOL }
 
-@export var arg_name : String
-@export var type : Type = Type.STRING
+var arg_name : String
+var type : Type = Type.STRING
+
+func _init(_arg_name : String = "", _type : Type = Type.STRING) -> void:
+	arg_name = _arg_name
+	type = _type
 
 func parse(token : String, ctx : CommandContext) -> bool:
 	match type:

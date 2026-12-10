@@ -135,7 +135,7 @@ func _execute_command(nodes : Array[CommandNode], tokens : PackedStringArray, ct
 func _execute_node(node : CommandNode, ctx : CommandContext) -> CommandResult:
 	if !node.action:
 		return CommandResult.error(TextComponent.error("Could not execute command '%s'" % ctx.input))
-	return node.action.execute(ctx)
+	return node._execute(ctx)
 
 func _dispatch_hook(method : StringName, ctx : ConsoleFeatureContext) -> bool:
 	for f in _features:

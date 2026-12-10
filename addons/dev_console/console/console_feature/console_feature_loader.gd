@@ -17,4 +17,13 @@ func reload() -> void:
 	loaded_console_features.clear()
 	for entry in DIRS:
 		if !entry.is_empty():
-			_load(entry, ConsoleFeature, func(resource : ConsoleFeature) -> void: loaded_console_features.append(resource))
+			_load(entry, Script, _add_feature)
+
+func _add_feature(script : Script) -> void:
+	if !script.can_instantiate():
+		return
+	var instance : Variant = script.new()
+	if instance is ConsoleFeature:
+		loaded_console_features.append(instance)
+	else:
+		instance.free()

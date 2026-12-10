@@ -1,8 +1,0 @@
-[gd_resource type="Resource" script_class="PauseFeature" format=3 uid="uid://de3dgohfvpt7v"]
-
-[ext_resource type="Script" uid="uid://c3b5ix7l3lgs8" path="res://addons/dev_console/resources/console_features/pause_feature.gd" id="1_gtv5h"]
-[ext_resource type="Script" uid="uid://bcsi3gl23cmmt" path="res://addons/dev_console/setting.gd" id="2_gc1jm"]
-
-[resource]
-script = ExtResource("1_gtv5h")
-metadata/_custom_type_script = "uid://c3b5ix7l3lgs8"

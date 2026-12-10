@@ -1,6 +1,8 @@
 @tool
 class_name DevConsolePlugin extends EditorPlugin
 
+const _console_feature_loader = preload("res://addons/dev_console/console/console_feature/console_feature_loader.gd")
+
 static var COMMAND_LOADER_AUTOLOAD : String = "CommandLoader"
 static var CONSOLE_FEATURE_LOADER_AUTOLOAD : String = "ConsoleFeatureLoader"
 static var CONSOLE_AUTOLOAD : String = "DevConsole"
@@ -57,6 +59,7 @@ func _enter_tree() -> void:
 
 	_create_project_setting(COMMAND_LOAD_LOCATION)
 	_create_project_setting(STRING_ESCAPE_CHAR)
+	
 	_create_console_feature_settings()
 
 func _create_project_setting(
@@ -82,18 +85,26 @@ func _create_project_setting(
 	ProjectSettings.save()
 
 func _create_console_feature_settings() -> void:
-	var dirs : Array[String] = ["res://addons/dev_console/resources/console_features/", _get_setting_path(CONSOLE_FEATURE_LOAD_LOCATION)]
-	var found : Array[ConsoleFeature] = []
+	var dirs : Array[String] = [
+		"res://addons/dev_console/resources/console_features/", 
+		_get_setting_path(CONSOLE_FEATURE_LOAD_LOCATION)
+	]
+	var loader : Loader = _console_feature_loader.new()
 	
-	var console_feature_loader : Loader = Loader.new()
+	var apply : Callable = func(script : Script) -> void:
+		if !script.can_instantiate():
+			return
+		var feature : Variant = script.new()
+		if feature is ConsoleFeature:
+			feature._apply_settings()
+			for setting in feature.settings:
+				_create_project_setting(setting)
+		if feature is Node:
+			feature.free()
 	
 	for dir in dirs:
-		found.append_array(console_feature_loader._load(dir, ConsoleFeature))
-	
-	for console_feature in found:
-		console_feature._apply_settings()
-		for setting in console_feature.settings:
-			_create_project_setting(setting)
+		if !dir.is_empty():
+			loader._load(dir, Script, apply)
 
 static func _get_setting_path(setting : Setting) -> String:
 	var path : String = "dev_console"

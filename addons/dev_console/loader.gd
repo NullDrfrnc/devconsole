@@ -1,6 +1,10 @@
 class_name Loader extends Node
 
-func _load(dir : String, type : Script, on_success : Callable = Callable()) -> Array[Resource]:
+# I hate this but I gotta do something like this so it won't implode
+var _devconsole : DevConsoleNode = null:
+	get(): return get_node_or_null("/root/DevConsole")
+
+func _load(dir : String, type : Variant, on_success : Callable = Callable()) -> Array[Resource]:
 	var found : Array[Resource] = []
 	for entry in ResourceLoader.list_directory(dir):
 		if entry.ends_with('/'):
@@ -22,4 +26,4 @@ func _error(err_msg : String, log_to_dev_console : bool = true) -> void:
 	var full : String = "[Loader] %s" % err_msg
 	push_error(full)
 	if log_to_dev_console:
-		DevConsole.print_text([DevConsole._error_text(full)])
+		_devconsole.print_text([_devconsole._error_text(full)])
