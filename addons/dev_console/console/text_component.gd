@@ -33,3 +33,10 @@ func _bbcode_formatted() -> String:
 		result = "[i]%s[/i]" % result
 	
 	return "[color=%s]%s[/color]" % [color.to_html(false), result]
+
+static func error(_text, _color : Color = Color.RED, _formatting : Formatting = TextComponent.BOLD) -> TextComponent:
+	return TextComponent.new(
+		_text,
+		_color,
+		_formatting
+	)

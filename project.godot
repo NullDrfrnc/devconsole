@@ -10,19 +10,20 @@ config_version=5
 
 [application]
 
-config/name="console-test"
+config/name="dev-console"
 run/main_scene="uid://br6nx2fhukhyn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
 
-CommandManager="*uid://b8o1hy6wmptxv"
+ConsoleFeatureLoader="*uid://dju8j0oubtop0"
+CommandLoader="*uid://b8o1hy6wmptxv"
 DevConsole="*uid://d22ma7y7dnjqg"
 
 [dev_console]
 
-console/console_vertical_size=100
+console/history/history_size=50
 
 [display]
 
@@ -37,6 +38,7 @@ enabled=PackedStringArray("res://addons/dev_console/plugin.cfg")
 
 folder_colors={
 "res://addons/": "pink",
+"res://addons/dev_console/resources/": "orange",
 "res://resources/": "yellow"
 }
 
